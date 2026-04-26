@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pekemidas - Builder Profesional</title>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Fondo general */
+body {
+  cursor: url("cursor.png") 0 0, auto;
+  <div id="top"></div>
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #ffffff;
+  position: relative;
+  overflow-x: hidden;
+  z-index: 0;
+}
+
+/* Pseudo-elemento para el efecto de luz difusa */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0; /* top, right, bottom, left = 0 */
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--x, 50%) var(--y, 50%),
+    rgba(0, 198, 255, 0.15),
+    transparent 300px
+  );
+  z-index: -1; /* se queda detrás de todo */
+}
+
+    /* Header fijo */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 20px 40px;
+      background: rgba(255,255,255,0.05);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start; /* todo alineado a la izquierda */
+      z-index: 1000;
+    }
+
+    /* Animación de la flecha */
+.logo {
+  font-size: 1.5em;
+  color: #00c6ff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  margin-right: 20px;
+  display: inline-block;
+  animation: bounce 1.5s infinite; /* animación constante */
+}
+
+.logo:hover {
+  color: #0072ff;
+}
+
+/* Definición de la animación */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);   /* posición normal */
+  }
+  50% {
+    transform: translateY(-8px); /* se mueve hacia arriba */
+  }
+}
+
+    nav {
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    nav a {
+      margin: 0 10px;
+      color: #00c6ff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1em;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #0072ff;
+    }
+
+    /* Hero sin recuadro */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 140px auto 120px auto;
+      max-width: 1200px;
+      padding: 0 40px;
+    }
+
+    .hero-text {
+      flex: 1;
+      padding-right: 40px;
+    }
+    .projects {
+  display: flex;
+  justify-content: center;
+  gap: 40px; /* espacio entre cuadros */
+  flex-wrap: wrap; /* permite que se acomoden en pantallas pequeñas */
+}
+
+.project {
+  background: rgba(255,255,255,0.05);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  flex: 1 1 300px; /* cada cuadro ocupa espacio flexible */
+  max-width: 350px;
+}
+
+.project img {
+  width: 100%;       /* ocupa todo el ancho del cuadro */
+  height: auto;      /* mantiene proporción */
+  border-radius: 8px;
+  display: block;
+  object-fit: cover; /* asegura que se vea bien */
+}
+
+.project:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background: rgba(0,0,0,0.8);
+}
+
+.modal-content {
+  background: #1e3c72;
+  margin: 5% auto;
+  padding: 20px;
+  border-radius: 12px;
+  max-width: 900px;
+  color: #fff;
+}
+
+.close {
+  color: #fff;
+  float: right;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.gallery {
+  display: flex;
+  flex-direction: column; /* apila las imágenes hacia abajo */
+  gap: 20px;              /* espacio entre cada imagen */
+  align-items: center;    /* centra las imágenes en el modal */
+}
+
+.gallery img {
+  width: 100%;            /* que ocupen todo el ancho del modal */
+  max-width: 700px;       /* límite para que no se vean demasiado grandes */
+  height: auto;           /* mantiene proporción */
+  border-radius: 8px;
+}
+
+    .hero-text h2 {
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 2.5em;
+      margin-bottom: 20px;
+    }
+
+    .hero-text p {
+      font-size: 1.2em;
+      line-height: 1.8;
+    }
+
+    .hero img {
+      flex: 1;
+      max-width: 450px;
+      height: auto;
+      display: block;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(90deg, #1e3c72, #2a5298);
+      border: none;
+      padding: 14px 28px;
+      border-radius: 8px;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin-top: 20px;
+      text-decoration: none;
+      font-size: 1em;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+    }
+
+    /* Secciones */
+    .section {
+      max-width: 1200px;
+      margin: 160px auto;
+      padding: 80px 60px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      scroll-margin-top: 120px; /* evita que se corte con el header */
+    }
+
+    #contacto {
+      margin-bottom: 200px; /* más espacio antes del footer */
+    }
+
+    h2 {
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 2em;
+    }
+
+    p {
+      text-align: center;
+      line-height: 1.8;
+      font-size: 1.2em;
+    }
+
+    footer {
+      text-align: center;
+      padding: 60px 20px;
+      font-size: 0.9em;
+      color: #ccc;
+      background: rgba(255,255,255,0.05);
+      margin-top: 140px;
+    }
+
+    .spacer {
+      height: 80px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#top" class="logo">⬆</a>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#portafolio">Proyectos</a>
+      <a href="#sobremi">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <div class="spacer"></div>
+
+  <!-- Hero sin recuadro -->
+  <section id="inicio" class="hero">
+    <div class="hero-text">
+      <h2>Hola, Soy Pekemidas</h2>
+      <p>Si buscas trabajos de calidad, precios baratos y entregas a tiempo, soy el elejido</p>
+      <a href="#portafolio" class="btn">Ver Proyectos</a>
+    </div>
+    <img src="pekerender.png" alt="Pekemidas Render">
+  </section>
+
+  <!-- Sección Portafolio / Proyectos -->
+<section id="portafolio" class="section">
+  <h2>Proyectos</h2>
+  <div class="projects">
+    <!-- Primer cuadro con imagen build1.png -->
+    <div class="project" onclick="openGallery()">
+      <img src="build1.png" alt="Build #1">
+      <p>Build #1</p>
+    </div>
+
+    <!-- Segundo cuadro (puedes poner otra imagen luego) -->
+    <div class="project">
+      <img src="placeholder.png" alt="Build #1">
+      <p>Build #2</p>
+    </div>
+  </div>
+</section>
+
+  <!-- Sección Sobre mí-->
+   <section id="sobremi" class="section">
+    <h2>Sobre mí</h2>
+    <p>Soy un jóven de origen Peruano, tengo 16 años de edad. Apasionado por el mundo del deporte, concretamente el fútbol entre los tres palos y con una ambición enorme por los detalles, la cual me la ha desarrollado mi otro don, el dibujo. También he desarrollado un gran interés por el mundo de el building en Minecraft, y sumando lo antes mencionado sobre el detallismo, me gusta mucho hacer las cosas bien y correctamente hechas.</p>
+   </section>
+
+  <!-- Sección Contacto -->
+  <section id="contacto" class="section">
+    <h2>Contacto</h2>
+    <p>¿Tienes un proyecto en mente? Escríbeme y hagámoslo realidad.</p>
+    <div style="text-align:center;">
+      <a href="mailto:climacogarcia13@gmail.com" class="btn">Enviar Email</a>
+
+    <div style="text-align:center;">
+      <a href="https://discord.com/users/1181708964111589447" class="btn">Discord</a>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Pekemidas. Todos los derechos reservados.
+  </footer>
+
+  <!-- Modal para galería -->
+<div id="galleryModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeGallery()">&times;</span>
+    <h3>Galería Proyecto Build 1</h3>
+    <div class="gallery">
+      <img src="gallery1.png" alt="Build In-Game 1">
+      <img src="gallery2.png" alt="Build In-Game 2">
+      <img src="gallery3.png" alt="Build In-Game 3">
+    </div>
+  </div>
+</div>
+
+<script>
+function openGallery() {
+  document.getElementById("galleryModal").style.display = "block";
+}
+function closeGallery() {
+  document.getElementById("galleryModal").style.display = "none";
+}
+document.addEventListener("mousemove", (e) => {
+  document.body.style.setProperty("--x", e.clientX + "px");
+  document.body.style.setProperty("--y", e.clientY + "px");
+});
+</script>
+</body>
+</html>
